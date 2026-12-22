@@ -371,7 +371,7 @@ export function ClientApplicationClient({ data }: { data: ClientApplicationData 
                   {status === "submitting" ? t("sending") : t("submitButton")}
                 </button>
                 {status === "error" && (
-                  <p className="absolute left-0 top-full mt-2 text-[12px] min-[1200px]:text-[9px] text-red-600">{errorMessage}</p>
+                  <p className="absolute inset-x-0 top-full mt-2 text-center min-[1200px]:right-auto min-[1200px]:text-left text-[12px] min-[1200px]:text-[9px] text-red-600">{errorMessage}</p>
                 )}
               </div>
             </div>
