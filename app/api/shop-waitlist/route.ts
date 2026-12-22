@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { writeClient } from "../../../sanity/lib/writeClient";
-import { checkRateLimit, getClientIp } from "../_utils/rateLimit";
+import { getClientIp } from "../_utils/clientIp";
 import { verifyTurnstileToken } from "../_utils/turnstile";
 
 export async function POST(request: Request) {
@@ -17,11 +17,6 @@ export async function POST(request: Request) {
     const validCaptcha = await verifyTurnstileToken(turnstileToken, ip);
     if (!validCaptcha) {
       return NextResponse.json({ error: "Failed captcha verification" }, { status: 400 });
-    }
-
-    const { allowed } = await checkRateLimit(`shop-waitlist:${ip}`, 5, 10 * 60 * 1000);
-    if (!allowed) {
-      return NextResponse.json({ error: "Too many requests" }, { status: 429 });
     }
 
     if (!email || typeof email !== "string" || !email.includes("@")) {

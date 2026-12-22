@@ -20,42 +20,42 @@ export function Header() {
   const smoothFadeMobile = (rgb: string) =>
     `linear-gradient(to bottom,
       rgba(${rgb},1) 0%,
-      rgba(${rgb},0.997) 8.1%,
-      rgba(${rgb},0.988) 15.5%,
-      rgba(${rgb},0.971) 22.5%,
-      rgba(${rgb},0.945) 29%,
-      rgba(${rgb},0.908) 35.3%,
-      rgba(${rgb},0.858) 41.2%,
-      rgba(${rgb},0.79) 47.1%,
-      rgba(${rgb},0.7) 52.9%,
-      rgba(${rgb},0.59) 58.8%,
-      rgba(${rgb},0.47) 64.7%,
-      rgba(${rgb},0.35) 71%,
-      rgba(${rgb},0.24) 77.5%,
-      rgba(${rgb},0.14) 84.5%,
-      rgba(${rgb},0.06) 91.9%,
+      rgba(${rgb},0.984) 8.1%,
+      rgba(${rgb},0.942) 15.5%,
+      rgba(${rgb},0.88) 22.5%,
+      rgba(${rgb},0.806) 29%,
+      rgba(${rgb},0.723) 35.3%,
+      rgba(${rgb},0.636) 41.2%,
+      rgba(${rgb},0.545) 47.1%,
+      rgba(${rgb},0.455) 52.9%,
+      rgba(${rgb},0.364) 58.8%,
+      rgba(${rgb},0.277) 64.7%,
+      rgba(${rgb},0.194) 71%,
+      rgba(${rgb},0.12) 77.5%,
+      rgba(${rgb},0.058) 84.5%,
+      rgba(${rgb},0.016) 91.9%,
       rgba(${rgb},0) 100%)`;
   const smoothFadeDesktop = (rgb: string) =>
     `linear-gradient(to bottom,
       rgba(${rgb},1) 0%,
-      rgba(${rgb},0.994) 8.1%,
-      rgba(${rgb},0.976) 15.5%,
-      rgba(${rgb},0.943) 22.5%,
-      rgba(${rgb},0.896) 29%,
-      rgba(${rgb},0.834) 35.3%,
-      rgba(${rgb},0.759) 41.2%,
-      rgba(${rgb},0.675) 47.1%,
-      rgba(${rgb},0.585) 52.9%,
-      rgba(${rgb},0.485) 58.8%,
-      rgba(${rgb},0.38) 64.7%,
-      rgba(${rgb},0.275) 71%,
-      rgba(${rgb},0.18) 77.5%,
-      rgba(${rgb},0.1) 84.5%,
-      rgba(${rgb},0.04) 91.9%,
+      rgba(${rgb},0.984) 8.1%,
+      rgba(${rgb},0.942) 15.5%,
+      rgba(${rgb},0.88) 22.5%,
+      rgba(${rgb},0.806) 29%,
+      rgba(${rgb},0.723) 35.3%,
+      rgba(${rgb},0.636) 41.2%,
+      rgba(${rgb},0.545) 47.1%,
+      rgba(${rgb},0.455) 52.9%,
+      rgba(${rgb},0.364) 58.8%,
+      rgba(${rgb},0.277) 64.7%,
+      rgba(${rgb},0.194) 71%,
+      rgba(${rgb},0.12) 77.5%,
+      rgba(${rgb},0.058) 84.5%,
+      rgba(${rgb},0.016) 91.9%,
       rgba(${rgb},0) 100%)`;
   const gradientStyleDesktop = { backgroundImage: smoothFadeDesktop(headerBgRgb) };
   // Con el menú responsive abierto, tanto la franja del notch/safe-area
-  // (color plano) como el degradado del header (h-20) pasan a usar el color
+  // (color plano) como el degradado del header (h-24) pasan a usar el color
   // de fondo del menú, para que no desentone con él.
   const mobileTopBarStyle = open ? { backgroundColor: "rgb(244,241,232)" } : { backgroundColor: `rgb(${headerBgRgb})` };
   const mobileGradientStyle = { backgroundImage: smoothFadeMobile(open ? "244,241,232" : headerBgRgb) };
@@ -78,12 +78,12 @@ export function Header() {
       />
       <div
         aria-hidden
-        className="header-gradient absolute inset-x-0 top-0 h-20 -z-10 pointer-events-none min-[1200px]:hidden"
+        className="header-gradient absolute inset-x-0 top-0 h-24 -z-10 pointer-events-none min-[1200px]:hidden"
         style={mobileGradientStyle}
       />
       <div
         aria-hidden
-        className={`header-gradient hidden min-[1200px]:block absolute inset-x-0 top-0 h-[72px] -z-10 pointer-events-none transition-opacity duration-300 ${
+        className={`header-gradient hidden min-[1200px]:block absolute inset-x-0 top-0 h-[88px] -z-10 pointer-events-none transition-opacity duration-300 ${
           scrolled ? "opacity-100" : "opacity-0"
         }`}
         style={gradientStyleDesktop}

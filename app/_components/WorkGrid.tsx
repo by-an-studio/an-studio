@@ -69,7 +69,7 @@ export function WorkGrid({
                     const src = isGif ? rawUrl : urlFor(p.mainImage).width(1400).url();
                     return (
                       <div className={`absolute inset-x-0 top-5 bottom-5 transition-opacity duration-300 min-[1200px]:opacity-40 min-[1200px]:group-hover:opacity-100 ${p.soon ? "opacity-40" : "opacity-100"}`}>
-                        <FadeImage src={src} alt={p.title} fill unoptimized={isGif} quality={90} sizes="(min-width: 1200px) 22vw, (min-width: 768px) 33vw, 65vw" className="object-contain" priority={index < 5} />
+                        <FadeImage src={src} alt={p.title} fill unoptimized={isGif} quality={90} sizes="(min-width: 1200px) 22vw, (min-width: 768px) 33vw, 65vw" className="object-contain" priority={index < 5} revealTogether={false} />
                       </div>
                     );
                   })()}

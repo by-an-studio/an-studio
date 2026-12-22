@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
-import { checkRateLimit, getClientIp } from "../_utils/rateLimit";
+import { getClientIp } from "../_utils/clientIp";
 import { verifyTurnstileToken } from "../_utils/turnstile";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -19,11 +19,6 @@ export async function POST(request: Request) {
     const validCaptcha = await verifyTurnstileToken(data.turnstileToken, ip);
     if (!validCaptcha) {
       return NextResponse.json({ error: "Failed captcha verification" }, { status: 400 });
-    }
-
-    const { allowed } = await checkRateLimit(`client-application:${ip}`, 4, 30 * 60 * 1000);
-    if (!allowed) {
-      return NextResponse.json({ error: "Too many requests" }, { status: 429 });
     }
 
     const {

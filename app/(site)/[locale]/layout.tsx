@@ -147,6 +147,17 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        {/* Firma del desarrollador: comentario HTML visible solo en el código fuente. */}
+        <div
+          style={{ display: "none" }}
+          dangerouslySetInnerHTML={{
+            __html: `<!--
+  Code by Elvis Fabricio
+  2026
+  www.elvisfabricio.com
+-->`,
+          }}
+        />
         <NextIntlClientProvider messages={messages}>
           <DisableScrollRestoration />
           <MobileNavProvider>
@@ -163,6 +174,8 @@ export default async function RootLayout({
           {isDraftMode && (
             <div className="fixed bottom-0 left-0 right-0 z-[9999] flex items-center justify-center gap-3 bg-black px-4 py-2 text-center text-[12px] min-[1200px]:text-[9px] text-white">
               <span>Estás viendo una vista previa (borrador sin publicar).</span>
+              {/* <a> a propósito: es una ruta de API y necesita recarga completa. */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a href="/api/draft-mode/disable" className="underline">
                 Salir de la vista previa
               </a>
