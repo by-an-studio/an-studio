@@ -181,6 +181,11 @@ export function ClientApplicationClient({ data }: { data: ClientApplicationData 
       setStatus("error");
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      setErrorMessage(t("errorEmail"));
+      setStatus("error");
+      return;
+    }
     setStatus("submitting");
     try {
       const res = await fetch("/api/client-application", {
@@ -207,8 +212,10 @@ export function ClientApplicationClient({ data }: { data: ClientApplicationData 
       const message = err instanceof Error ? err.message : "";
       if (message === "Failed captcha verification") {
         setErrorMessage(t("errorCaptcha"));
-      } else if (message && message !== "failed") {
-        setErrorMessage(message);
+      } else if (message === "Invalid email") {
+        setErrorMessage(t("errorEmail"));
+      } else if (message === "Missing required fields") {
+        setErrorMessage(t("errorRequired"));
       } else {
         setErrorMessage(t("errorGeneric"));
       }

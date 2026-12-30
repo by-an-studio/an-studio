@@ -5,6 +5,10 @@ import { verifyTurnstileToken } from "../_utils/turnstile";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// Formato básico de email (algo@dominio.ext). Resend rechaza el envío si el
+// reply_to no es un email válido.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export async function POST(request: Request) {
   try {
     const data = await request.json();
@@ -58,10 +62,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
-    await resend.emails.send({
+    if (typeof email !== "string" || !EMAIL_RE.test(email.trim())) {
+      return NextResponse.json({ error: "Invalid email" }, { status: 400 });
+    }
+
+    // Resend no lanza una excepción si falla: devuelve { error }. Hay que
+    // comprobarlo para no responder "ok" cuando el email no ha salido.
+    const { error: sendError } = await resend.emails.send({
       from: "An Studio Applications <no-reply@byanstudio.com>",
       to: "an@byanstudio.com",
-      replyTo: email,
+      replyTo: email.trim(),
       subject: `New Client Application — ${companyName}`,
       text: `First name: ${firstName}
 Last name: ${lastName}
@@ -78,6 +88,10 @@ Budget: ${budget}
 Investment range confirmation: ${budgetReadyLabel || budgetReady}
 Commit: ${commitLabel || commit}`,
     });
+    if (sendError) {
+      console.error("Resend error:", sendError);
+      return NextResponse.json({ error: "Failed to send" }, { status: 500 });
+    }
 
     return NextResponse.json({ ok: true });
   } catch (err) {
